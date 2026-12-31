@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-brand: #17633f;
+  --color-brand-dark: #0f4a2e;
+  --color-brand-soft: #e4f1ea;
+  --color-ink: #1b2420;
+  --color-muted: #5b6761;
+  --color-line: #dde3df;
+  --color-page: #f6f8f7;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark disabled:opacity-50;
+  }
+  .button-plain {
+    @apply rounded-md border border-line bg-white px-4 py-2 font-semibold hover:border-brand disabled:opacity-50;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-white p-5;
+  }
+}
